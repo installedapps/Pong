@@ -1,0 +1,92 @@
+= Pong
+A terminal-based Pong game written in Rust using ratatui.
+:toc:
+:toc-title: Contents
+:sectnums:
+
+== Overview
+
+Pong is a two-player classic arcade game reimagined for the terminal.
+You control the left paddle and compete against a CPU-controlled right paddle.
+The game runs entirely in your terminal using Unicode characters for rendering.
+
+== Requirements
+
+* Rust toolchain (`rustc`, `cargo`) — 1.70 or later
+* A terminal with Unicode support
+* Dependencies (managed by Cargo):
+** `ratatui` — terminal UI framework
+** `crossterm` — cross-platform terminal input/output
+** `color_eyre` — pretty error reporting
+
+== Installation
+
+Clone the repository and build with Cargo:
+
+[source,bash]
+----
+git clone https://github.com/yourname/pong.git
+cd pong
+cargo build --release
+----
+
+Run the compiled binary:
+
+[source,bash]
+----
+./target/release/pong
+----
+
+Or build and run in one step:
+
+[source,bash]
+----
+cargo run --release
+----
+
+== Controls
+
+[cols="1,2", options="header"]
+|===
+| Key | Action
+| `k` or `↑` | Move paddle up
+| `j` or `↓` | Move paddle down
+| `q` or `Esc` | Quit the game
+|===
+
+== Gameplay
+
+* The ball launches from the centre of the screen at the start and after each point.
+* Deflect the ball with your paddle (left, blue) to send it back to the AI.
+* If the ball passes your paddle and hits the left wall, the AI scores a point.
+* If the ball passes the AI paddle and hits the right wall, you score a point.
+* The score is displayed at the top of the screen in `Player : AI` format.
+* There is no win condition — play continues indefinitely.
+
+== Architecture
+
+The project is structured around four core types:
+
+`Ball`:: Stores position (`x`, `y`) and velocity (`dx`, `dy`) as `f32` values.
+Handles sub-cell movement for smooth animation.
+
+`Scores`:: Plain data holder for the player and AI score counters.
+
+`Ai`:: Controls the right paddle. Moves toward the ball once every three ticks
+to give the player a fair chance.
+
+`App`:: The top-level orchestrator. Runs the game loop, delegates input handling,
+physics updates, and rendering to dedicated methods and free functions.
+
+== Project Structure
+
+----
+pong/
+├── Cargo.toml
+└── src/
+    └── main.rs
+----
+
+== License
+
+MIT
